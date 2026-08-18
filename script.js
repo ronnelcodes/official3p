@@ -1,0 +1,13 @@
+const menuButton = document.querySelector(".menu-button");
+const navigation = document.querySelector("#site-nav");
+menuButton?.addEventListener("click", () => { const isOpen = navigation.classList.toggle("open"); menuButton.setAttribute("aria-expanded", String(isOpen)); });
+navigation?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => { navigation.classList.remove("open"); menuButton.setAttribute("aria-expanded", "false"); }));
+document.querySelectorAll(".quick-exit").forEach((button) => { button.addEventListener("click", () => window.location.replace("https://www.google.com")); });
+const interestSelect = document.querySelector("#interest-select");
+document.querySelectorAll("[data-interest]").forEach((button) => { button.addEventListener("click", () => { interestSelect.value = button.dataset.interest; document.querySelector("#connect").scrollIntoView({ behavior: "smooth" }); window.setTimeout(() => document.querySelector('#interest-form input[name="name"]')?.focus(), 500); }); });
+const form = document.querySelector("#interest-form");
+const success = document.querySelector("#form-success");
+const error = document.querySelector("#form-error");
+const sendAnother = document.querySelector("#send-another");
+form?.addEventListener("submit", async (event) => { event.preventDefault(); error.classList.add("hidden"); const submitButton = form.querySelector('button[type="submit"]'); submitButton.disabled = true; submitButton.textContent = "Sending..."; try { const response = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(new FormData(form)).toString() }); if (!response.ok) throw new Error("Submission failed"); form.reset(); form.classList.add("hidden"); success.classList.remove("hidden"); } catch { error.classList.remove("hidden"); } finally { submitButton.disabled = false; submitButton.textContent = "Join the interest list"; } });
+sendAnother?.addEventListener("click", () => { success.classList.add("hidden"); form.classList.remove("hidden"); });
