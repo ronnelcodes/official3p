@@ -25,3 +25,9 @@ footer{background:var(--charcoal);color:#fff;padding:clamp(44px,6vw,80px) var(--
 @media(max-width:800px){.status,.help-h,.story,.prog-h,.road,.founder,.join,.foot{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.hero>img{position:static;width:100%;height:230px}.hero::after{display:none}.hero-t{padding:32px var(--pad) 40px}.hero h1{max-width:none}.row .btn{width:100%}.safe{padding-block:8px;gap:12px}.safe p{font-size:1rem}.safe span,.safe a:last-of-type{display:none}.safe strong{display:block}.safe a{padding:4px 0}.logo img{height:56px}.top{padding-block:10px}.join-f{margin-inline:-8px}form .btn{width:100%}}
 @media(max-width:560px){.help li,.prog ul,.show dl,.commit,.road li{grid-template-columns:minmax(0,1fr)}.show dl{gap:20px}.num{font-size:2.3rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* What happens next, and a recap, on the thank-you screens */
+.ok ol.next{list-style:none;padding:0;margin:16px 0 0;counter-reset:n;display:block}.ok ol.next li{counter-increment:n;position:relative;padding:4px 0 0 54px;min-height:38px;margin:0}.ok ol.next li+li{margin-top:16px}.ok ol.next li::before{content:counter(n);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--plum);color:#fff;font-weight:700;font-size:1.05rem;line-height:36px;text-align:center}
+.ok dl.recap{margin:26px 0 0;border-bottom:1px solid #2E2E2E33}.ok dl.recap div{display:grid;grid-template-columns:minmax(96px,150px) 1fr;gap:12px;padding:11px 0;border-top:1px solid #2E2E2E33}.ok dl.recap dt{color:var(--charcoal)}.ok dl.recap dd{margin:0;font-weight:700;overflow-wrap:anywhere}.ok [data-email],.ok strong{overflow-wrap:anywhere}
+.ok h3{font-size:clamp(1.5rem,2.3vw,2rem)}.ok .sent-for{font-weight:700;color:var(--plum);margin-top:12px}.ok ol.next+p{margin-top:22px}
+.ok{scroll-margin-top:120px;overflow-wrap:anywhere}

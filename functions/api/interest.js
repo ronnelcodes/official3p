@@ -1,4 +1,7 @@
-export async function onRequestPost({ request, env }) {
+import { autoReply, firstName, niceDate, niceTime } from './_reply.mjs';
+const INTERESTS=["Board or advisory service","Community partnership","Volunteering","Future giving","General updates"];
+export async function onRequestPost(context) {
+  const { request, env } = context;
   const form = await request.formData();
   if (form.get("bot-field")) return new Response("OK", { status: 200 });
   const data = {};
@@ -21,5 +24,10 @@ export async function onRequestPost({ request, env }) {
     const body=(await res.text()).slice(0,500);
     await env.CONTACT_DB.prepare("UPDATE phoenix_interest SET email_status=? WHERE created_at=?").bind(res.status+" "+body,created).run();
   }
+  // Keep this email neutral. Someone else may be able to see the inbox.
+  const send=autoReply(env,{db:env.CONTACT_DB,table:"phoenix_interest",to:data.email,first:firstName(data.name),address:"hello@phoenixprideproject.org",who:"us",brand:"Phoenix Pride Project",site:"https://official3p.pages.dev/",subject:"Thank you for raising your hand",dark:"#2E2E2E",accent:"#FF6B35",ink:"#2E2E2E",pale:"#FAFAF7",sign:"Phoenix Pride Project",
+    lines:["Thank you for raising your hand. We have your note.","We are still in formation, so we will be in touch as the work takes shape. We only use your information to respond and share relevant updates."],
+    rows:[["Interested in",INTERESTS.includes(data.interest)?data.interest:""]]});
+  if(context.waitUntil)context.waitUntil(send);else await send;
   return new Response("OK",{status:200});
 }

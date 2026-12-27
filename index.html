@@ -12,8 +12,8 @@
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/favicon.png">
 <link rel="preload" href="/assets/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=20261226">
-<script src="/script.js" defer></script>
+<link rel="stylesheet" href="/styles.css?v=20261226b">
+<script src="/script.js?v=20261226b" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -42,7 +42,7 @@
 
 <section class="join" id="get-involved"><div class="join-t"><h2>A strong beginning takes all of us.</h2><p class="lead">Phoenix Pride Project is assembling the people and relationships needed to launch responsibly.</p><ul><li><button type="button" data-interest="Board or advisory service">Serve on the board or advisory circle</button></li><li><button type="button" data-interest="Community partnership">Explore a community partnership</button></li><li><button type="button" data-interest="Volunteering">Volunteer as the work develops</button></li><li><button type="button" data-interest="General updates">Follow our progress</button></li></ul><img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&amp;fit=crop&amp;q=75&amp;w=1200" srcset="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&amp;fit=crop&amp;q=75&amp;w=640 640w, https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&amp;fit=crop&amp;q=75&amp;w=1200 1200w, https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&amp;fit=crop&amp;q=75&amp;w=2000 2000w" sizes="(min-width:900px) 50vw, 100vw" alt="A circle of hands stacked together, sleeves in pink, orange, green and blue" width="1200" height="800" loading=lazy></div>
 <div class="join-f" id="connect"><h2>Raise your hand.</h2><p>Tell us how you would like to be involved. We will share relevant updates as Phoenix Pride Project takes shape.</p><p class="tip"><strong>This form is not a request for services.</strong> For immediate support, <a href="#help-now">use these resources</a>.</p>
-<div id="form-success" class="ok" role="status" tabindex="-1" hidden><h3>Thank you for raising your hand.</h3><p>We have your interest and will be in touch as Phoenix Pride Project takes shape.</p><button type="button" class="btn line-d" id="send-another">Send another response</button></div>
+<div id="form-success" class="ok" role="status" tabindex="-1" hidden><h3>Thank you<span data-first></span> for raising your hand.</h3><p id="sent-for" class="sent-for"></p><ol class="next"><li>We read your note.</li><li>We write to you<span data-email></span> as the work takes shape. We are still in formation.</li><li>We only use your information to respond and share relevant updates.</li></ol><p>Looking for support for yourself or someone else? <a href="#help-now">These resources are open now</a>.</p><button type="button" class="btn line-d" id="send-another">Send another response</button></div>
 <form id="interest-form" name="phoenix-interest" method="POST" action="/api/interest"><input type="hidden" name="form-name" value="phoenix-interest"><p class="hp" aria-hidden="true"><label>Do not fill this out: <input name="bot-field" autocomplete="off" tabindex="-1"></label></p>
 <label for="f-int">I am interested in</label><select id="f-int" name="interest" required><option value="" selected disabled>Choose one</option><option>Board or advisory service</option><option>Community partnership</option><option>Volunteering</option><option>Future giving</option><option>General updates</option></select>
 <label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" required><label for="f-email">Email address</label><input id="f-email" name="email" type="email" autocomplete="email" required><label for="f-msg">Message (optional)</label><textarea id="f-msg" name="message" rows="4"></textarea>

@@ -22,7 +22,10 @@ form.addEventListener('submit',async e=>{
   try{
     const r=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:new URLSearchParams(new FormData(form)).toString()});
     if(!r.ok)throw new Error(r.status);
-    form.reset();mark();form.hidden=true;ok.hidden=false;ok.focus();
+    const v=n=>(form.elements[n]?.value||'').trim(),first=v('name').split(/\s+/)[0];
+    ok.querySelector('[data-first]').textContent=first?', '+first+',':'';ok.querySelector('[data-email]').textContent=v('email')?' at '+v('email'):'';
+    $('#sent-for').textContent={'Board or advisory service':'You offered to serve on the board or advisory circle.','Community partnership':'You asked about a community partnership.','Volunteering':'You offered to volunteer.','Future giving':'You asked about future giving. We are not accepting tax-deductible donations yet.','General updates':'You asked to follow our progress.'}[v('interest')]||'';
+    form.reset();mark();form.hidden=true;ok.hidden=false;ok.focus({preventScroll:true});ok.scrollIntoView();
   }catch(_){err.hidden=false}
   if(window.turnstile)try{turnstile.reset()}catch(_){}
   btn.disabled=false;btn.textContent='Join the interest list';
