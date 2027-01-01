@@ -1,3 +1,5 @@
+// Footer copyright year updates itself every January 1
+document.querySelectorAll('[data-year]').forEach(el=>{el.textContent=new Date().getFullYear();});
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 
 // Quick exit: replaces this page so the back button does not return here
